@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Science Curriculum Map - Dynamic Planner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .credit-alert-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(238, 90, 111, 0.3);
+        }
+        
+        .credit-counter {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3);
+        }
+        
+        .credit-counter.warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+        
+        .credit-counter.success {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+        
+        .credit-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .credit-stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        
+        .credit-stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .controls-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+        
+        .select-all-btn {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+        }
+        
+        .deselect-all-btn {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+            color: white;
+        }
+        
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 3px solid #667eea;
+        }
+        
+        .legend-title {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .legend-subtitle {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #5a6c7d;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid;
+        }
+        
+        .legend-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        }
+        
+        .legend-item.blue-legend { border-left-color: #3498db; }
+        .legend-item.green-legend { border-left-color: #2ecc71; }
+        .legend-item.purple-legend { border-left-color: #9b59b6; }
+        .legend-item.orange-legend { border-left-color: #e67e22; }
+        .legend-item.red-legend { border-left-color: #e74c3c; }
+        .legend-item.yellow-legend { border-left-color: #f39c12; }
+        .legend-item.brown-legend { border-left-color: #795548; }
+        
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .legend-text {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.95em;
+        }
+        
+        .legend-description {
+            font-size: 0.8em;
+            color: #7f8c8d;
+            margin-top: 3px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 6px solid #ffd700;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            color: white;
+        }
+        
+        .info-box strong {
+            color: #ffd700;
+            font-size: 1.2em;
+        }
+        
+        .info-box p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .year-section {
+            margin-bottom: 40px;
+        }
+        
+        .year-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .course-card {
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .course-card.inactive {
+            opacity: 0.4;
+            background: #f0f0f0;
+        }
+        
+        .course-card.warning-prerequisite {
+            border: 3px solid #f39c12;
+            animation: pulse-warning 2s infinite;
+        }
+        
+        @keyframes pulse-warning {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+        }
+        
+        .course-card.highlighted {
+            box-shadow: 0 0 0 3px #ffd700;
+            transform: scale(1.05);
+        }
+        
+        .course-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        
+        .course-toggle.active {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .course-toggle.inactive {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .course-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        .course-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 0.95em;
+            padding-right: 40px;
+        }
+        
+        .course-credits {
+            font-size: 0.8em;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        
+        .course-category {
+            font-size: 0.75em;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .prerequisites {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #ecf0f1;
+            font-size: 0.8em;
+            color: #e74c3c;
+        }
+        
+        .prerequisites-label {
+            font-weight: bold;
+            color: #c0392b;
+        }
+        
+        .leads-to {
+            margin-top: 8px;
+            font-size: 0.8em;
+            color: #27ae60;
+        }
+        
+        .leads-to-label {
+            font-weight: bold;
+            color: #229954;
+        }
+        
+        .warning-badge {
+            display: inline-block;
+            background: #f39c12;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.75em;
+            font-weight: bold;
+            margin-top: 5px;
+            animation: blink 1.5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .course-tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1000;
+            min-width: 300px;
+            max-width: 400px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            margin-bottom: 10px;
+        }
+        
+        .course-card:hover .course-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .course-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 10px solid transparent;
+            border-top-color: #764ba2;
+        }
+        
+        .tooltip-title {
+            font-weight: bold;
+            font-size: 1.05em;
+            margin-bottom: 8px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 5px;
+        }
+        
+        .tooltip-description {
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        /* Color classes */
+        .blue { border-left-color: #3498db; }
+        .green { border-left-color: #2ecc71; }
+        .purple { border-left-color: #9b59b6; }
+        .orange { border-left-color: #e67e22; }
+        .red { border-left-color: #e74c3c; }
+        .yellow { border-left-color: #f39c12; }
+        .brown { border-left-color: #795548; }
+        
+        .cat-blue { background-color: #3498db; }
+        .cat-green { background-color: #2ecc71; }
+        .cat-purple { background-color: #9b59b6; }
+        .cat-orange { background-color: #e67e22; }
+        .cat-red { background-color: #e74c3c; }
+        .cat-yellow { background-color: #f39c12; }
+        .cat-brown { background-color: #795548; }
+        
+        .electives-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .electives-header {
+            font-weight: bold;
+            color: #34495e;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #7f8c8d;
+        }
+        
+        .footer strong {
+            color: #2c3e50;
+        }
+        
+        @media (max-width: 768px) {
+            .legend {
+                grid-template-columns: 1fr;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .year-header {
+                font-size: 1.2em;
+            }
+            
+            .year-header span {
+                float: none !important;
+                display: block;
+                margin-top: 10px;
+                font-size: 0.85em !important;
+            }
+            
+            .legend-item {
+                padding: 12px 15px;
+            }
+            
+            .course-tooltip {
+                position: fixed;
+                bottom: auto;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                min-width: 280px;
+                max-width: 90vw;
+                margin: 0;
+            }
+            
+            .course-tooltip::after {
+                display: none;
+            }
+            
+            .credit-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Information Science Curriculum Map</h1>
+        <p class="subtitle">3-Year Bachelor Program - Dynamic Planning Tool</p>
+        
+        <div id="creditCounter" class="credit-counter success">
+            <p style="font-size: 1.3em; margin: 0;"><strong>📊 Credit Selection</strong></p>
+            <p class="credit-stat-number" id="creditStatus">✅ Perfect! Exactly 120 credits selected</p>
+            <div class="credit-stats">
+                <div class="credit-stat-item">
+                    <div style="font-size: 0.9em;">Selected</div>
+                    <div class="credit-stat-number" id="selectedCredits">120</div>
+                </div>
+                <div class="credit-stat-item">
+                    <div style="font-size: 0.9em;">Target</div>
+                    <div class="credit-stat-number">120</div>
+                </div>
+                <div class="credit-stat-item">
+                    <div style="font-size: 0.9em;">Difference</div>
+                    <div class="credit-stat-number" id="diffCredits">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls-bar">
+            <button class="control-btn reset-btn" onclick="resetAllCourses()">🔄 Reset All</button>
+            <button class="control-btn select-all-btn" onclick="selectAllCourses()">✅ Select All</button>
+            <button class="control-btn deselect-all-btn" onclick="deselectAllCourses()">❌ Deselect All</button>
+        </div>
+        
+        <div class="info-box">
+            <p><strong>💡 How to Use This Dynamic Planning Tool:</strong></p>
+            <p>✅ <strong>Start with 120 credits</strong> - The tool begins with a balanced selection (includes automatic 12 credits for open electives from other departments)</p>
+            <p>✅ <strong>Toggle courses</strong> - Click the ✓ or ✗ button on each course to include/exclude it from your plan</p>
+            <p>✅ <strong>Watch credits update</strong> - See real-time credit count as you make changes</p>
+            <p>✅ <strong>Year 3 includes 12 automatic credits</strong> - Open electives from other departments are always counted</p>
+            <p>✅ <strong>Dependency warnings</strong> - Removing prerequisite courses highlights affected courses in orange</p>
+            <p>✅ <strong>Hover for details</strong> - Hover over any course card to see detailed descriptions</p>
+            <p>✅ <strong>Auto-save</strong> - Your selections are automatically saved in your browser</p>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-title">📊 Course Categories Guide</div>
+            <div class="legend-subtitle">Build your custom curriculum by selecting/deselecting courses</div>
+            
+            <div class="legend-item blue-legend">
+                <div class="legend-color cat-blue"></div>
+                <div>
+                    <div class="legend-text">🟦 Foundations / Conceptual</div>
+                    <div class="legend-description">Core theoretical knowledge and research methods</div>
+                </div>
+            </div>
+            
+            <div class="legend-item green-legend">
+                <div class="legend-color cat-green"></div>
+                <div>
+                    <div class="legend-text">🟩 Technological / Applied Skills</div>
+                    <div class="legend-description">Programming, databases, and technical implementation</div>
+                </div>
+            </div>
+            
+            <div class="legend-item purple-legend">
+                <div class="legend-color cat-purple"></div>
+                <div>
+                    <div class="legend-text">🟪 Creative / Interactive</div>
+                    <div class="legend-description">Design thinking, HCI, UX, and creative coding</div>
+                </div>
+            </div>
+            
+            <div class="legend-item orange-legend">
+                <div class="legend-color cat-orange"></div>
+                <div>
+                    <div class="legend-text">🟧 Analytical / Data & Modeling</div>
+                    <div class="legend-description">Data science, ML, analytics, and information retrieval</div>
+                </div>
+            </div>
+            
+            <div class="legend-item red-legend">
+                <div class="legend-color cat-red"></div>
+                <div>
+                    <div class="legend-text">🟥 Policy / Ethical / Social</div>
+                    <div class="legend-description">Ethics, governance, privacy, and societal impact</div>
+                </div>
+            </div>
+            
+            <div class="legend-item yellow-legend">
+                <div class="legend-color cat-yellow"></div>
+                <div>
+                    <div class="legend-text">🟨 Integration / Practical Experience</div>
+                    <div class="legend-description">Projects, internships, and capstone courses</div>
+                </div>
+            </div>
+            
+            <div class="legend-item brown-legend">
+                <div class="legend-color cat-brown"></div>
+                <div>
+                    <div class="legend-text">🟫 Emerging Technologies</div>
+                    <div class="legend-description">Quantum, blockchain, XR, and cutting-edge innovations</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- YEAR 1 -->
+        <div class="year-section">
+            <div class="year-header">
+                📖 Year 1: Foundations 
+                <span style="float: right; font-size: 0.9em;">
+                    <span id="year1Credits">33</span> credits selected
+                </span>
+            </div>
+            
+            <div class="courses-grid" id="year1-core"></div>
+            
+            <div class="electives-section">
+                <div class="electives-header">Electives (3-6 Credits - Choose 1-2):</div>
+                <p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 10px;">💡 Select 1 course (3 credits) for the base program, or add a second as an optional extra</p>
+                <div class="courses-grid" id="year1-electives"></div>
+            </div>
+        </div>
+        
+        <!-- YEAR 2 -->
+        <div class="year-section">
+            <div class="year-header">
+                🚀 Year 2: Core Competencies and Applications 
+                <span style="float: right; font-size: 0.9em;">
+                    <span id="year2Credits">57</span> credits selected
+                </span>
+            </div>
+            
+            <div class="courses-grid" id="year2-core"></div>
+            
+            <div class="electives-section">
+                <div class="electives-header">Electives (Optional - Up to 12 Credits):</div>
+                <p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 10px;">💡 These courses are <strong>optional extras</strong> beyond the 120-credit requirement. Select any that interest you!</p>
+                <div class="courses-grid" id="year2-electives"></div>
+            </div>
+        </div>
+        
+        <!-- YEAR 3 -->
+        <div class="year-section">
+            <div class="year-header">
+                🎓 Year 3: Integration and Specialization 
+                <span style="float: right; font-size: 0.9em;">
+                    <span id="year3Credits">45</span> credits | 
+                    <span style="background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 5px;">
+                        27 core + 6 track + 12 open
+                    </span>
+                </span>
+            </div>
+            
+            <div class="courses-grid" id="year3-core"></div>
+            
+            <div class="electives-section">
+                <div class="electives-header">Specialization Tracks (6-12 Credits - Choose courses from your track):</div>
+                <p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 10px;">💡 <strong>Flexible selection:</strong> Choose 2-4 courses from one specialization track (6-12 credits). The base program requires 6 credits; additional courses are optional extras.</p>
+                <ul style="color: #7f8c8d; font-size: 0.85em; margin: 5px 0 15px 20px; line-height: 1.6;">
+                    <li><strong>Data Science Track:</strong> Machine Learning, Advanced Data Visualization, Predictive Analytics, NLP</li>
+                    <li><strong>UX Track:</strong> UX Research Methods, Accessibility Design, Prototyping Tools, Interaction Design</li>
+                    <li><strong>Policy Track:</strong> Strategic Management, E-Governance, Cyber Law, Knowledge Management</li>
+                </ul>
+                <div class="courses-grid" id="year3-specialization"></div>
+            </div>
+            
+            <div class="electives-section">
+                <div class="electives-header">Open Electives (12 Credits - From Other Departments):</div>
+                <p style="color: #27ae60; font-size: 0.95em; margin-bottom: 10px;">
+                    ✅ <strong>These 12 credits are automatically included in your total.</strong> Students will choose these courses from other departments or university-wide offerings outside this program.
+                </p>
+                <p style="color: #7f8c8d; font-size: 0.85em;">
+                    💡 No action needed - the system automatically adds 12 credits to Year 3 for open electives.
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>📊 Current Selection Summary:</strong></p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0;">
+                <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #3498db;">
+                    <strong>Year 1:</strong><br>
+                    Selected: <strong id="footerYear1">0</strong> credits<br>
+                    Target: 30 credits<br>
+                    <span id="footerYear1Status"></span>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #9b59b6;">
+                    <strong>Year 2:</strong><br>
+                    Selected: <strong id="footerYear2">0</strong> credits<br>
+                    Target: 45 credits<br>
+                    <span id="footerYear2Status"></span>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 10px; border-left: 4px solid #2ecc71;">
+                    <strong>Year 3:</strong><br>
+                    Selected: <strong id="footerYear3">0</strong> credits<br>
+                    (Includes 12 open electives credits)<br>
+                    Target: 45 credits<br>
+                    <span id="footerYear3Status"></span>
+                </div>
+            </div>
+            <div style="background: #fff3cd; padding: 15px; border-radius: 10px; margin-top: 15px; border-left: 4px solid #f39c12;">
+                <strong>💡 Credit Structure (Total: 120 credits required):</strong>
+                <ul style="margin: 10px 0 0 20px; line-height: 1.8;">
+                    <li><strong>Year 1:</strong> 27 core + 3 elective (choose 1) = <strong>30 credits</strong></li>
+                    <li><strong>Year 2:</strong> 45 core = <strong>45 credits</strong> (optional electives available as extras)</li>
+                    <li><strong>Year 3:</strong> 27 core + 6 specialization (choose 2) + 12 open = <strong>45 credits</strong></li>
+                    <li><strong>Total:</strong> 30 + 45 + 45 = <strong>120 credits</strong></li>
+                </ul>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9em; color: #7f8c8d;">
+                <strong>Smart Defaults:</strong> The tool starts with exactly 120 credits (all core + 1 Year 1 elective + 2 Year 3 specialization courses + 12 open electives). Add more electives or specialization courses as optional extras.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Course state management
+        const courseState = {};
+        
+        const courses = {
+            year1Core: [
+                {
+                    id: "intro-info-sci",
+                    name: "Introduction to Information Science",
+                    credits: 3,
+                    category: "Foundations",
+                    color: "blue",
+                    description: "Overview of the field, history, critical thinking, No-BS, Bias, Intro to research method, and key concepts.",
+                    prerequisites: [],
+                    leadsTo: ["no-code", "database", "hci-intro", "research-methods"]
+                },
+                {
+                    id: "foundations-cs",
+                    name: "Foundations of Computer Science",
+                    credits: 3,
+                    category: "Technological",
+                    color: "green",
+                    description: "Basics of programming and algorithms.",
+                    prerequisites: [],
+                    leadsTo: ["programming-data-sci", "database", "architecture-is"]
+                },
+                {
+                    id: "data-society",
+                    name: "Data and Society",
+                    credits: 3,
+                    category: "Policy/Ethical",
+                    color: "red",
+                    description: "Social, ethical, and legal implications of information technologies.",
+                    prerequisites: [],
+                    leadsTo: ["info-policy", "ethics-digital"]
+                },
+                {
+                    id: "intro-comm",
+                    name: "Introduction to Communication Studies",
+                    credits: 3,
+                    category: "Foundations",
+                    color: "blue",
+                    description: "Interpersonal, organizational, and mass communication theories.",
+                    prerequisites: [],
+                    leadsTo: ["cultural-informatics", "media-literacy"]
+                },
+                {
+                    id: "math-info-sci",
+                    name: "Mathematics for Information Science",
+                    credits: 3,
+                    category: "Foundations",
+                    color: "blue",
+                    description: "Statistics, Probability, and discrete mathematics.",
+                    prerequisites: [],
+                    leadsTo: ["programming-data-sci", "info-retrieval", "network-fund", "big-data", "ml"]
+                },
+                {
+                    id: "hci-intro",
+                    name: "Introduction to Human-Computer Interaction",
+                    credits: 3,
+                    category: "Creative/Interactive",
+                    color: "purple",
+                    description: "User experience design principles and usability testing.",
+                    prerequisites: [],
+                    leadsTo: ["advanced-hci", "design-thinking", "ux-research"]
+                },
+                {
+                    id: "digital-literacy",
+                    name: "Digital Literacy and Tools",
+                    credits: 3,
+                    category: "Technological",
+                    color: "green",
+                    description: "Productivity tools, collaboration platforms, and data visualization.",
+                    prerequisites: [],
+                    leadsTo: ["data-viz", "project-mgmt"]
+                },
+                {
+                    id: "research-methods",
+                    name: "Research Methods in Information Science",
+                    credits: 3,
+                    category: "Foundations",
+                    color: "blue",
+                    description: "Qualitative and quantitative research techniques.",
+                    prerequisites: [],
+                    leadsTo: ["applied-project", "capstone"]
+                },
+                {
+                    id: "no-code",
+                    name: "No-Coding Course",
+                    credits: 3,
+                    category: "Creative/Practical",
+                    color: "purple",
+                    description: "Creating digital applications, websites, and workflows without writing code. Design, prototype, test, and deploy functional digital solutions with visual tools.",
+                    prerequisites: ["intro-info-sci"],
+                    leadsTo: ["vibecoding", "project-mgmt", "design-thinking"]
+                }
+            ],
+            year1Electives: [
+                { id: "psych", name: "Introduction to Psychology", credits: 3, category: "Elective", color: "blue", description: "Basic psychological principles, human behavior, cognition, and mental processes.", prerequisites: [], leadsTo: [] },
+                { id: "entrepreneurship", name: "Introduction to Entrepreneurship", credits: 3, category: "Elective", color: "yellow", description: "Startup fundamentals, business model development, innovation, and entrepreneurial mindset.", prerequisites: [], leadsTo: [] },
+                { id: "economics", name: "Fundamentals of Economics", credits: 3, category: "Elective", color: "blue", description: "Microeconomics and macroeconomics principles, market dynamics, and economic decision-making.", prerequisites: [], leadsTo: [] },
+                { id: "graphic-design", name: "Basic Graphic Design", credits: 3, category: "Elective", color: "purple", description: "Design principles, color theory, typography, visual composition, and design tools.", prerequisites: [], leadsTo: [] }
+            ],
+            year2Core: [
+                {
+                    id: "database",
+                    name: "Database Management Systems",
+                    credits: 3,
+                    category: "Technological",
+                    color: "green",
+                    description: "Design, implementation, and management of databases. Including SQL.",
+                    prerequisites: ["foundations-cs", "intro-info-sci"],
+                    leadsTo: ["big-data", "advanced-sql", "architecture-is", "data-governance"]
+                },
+                {
+                    id: "info-retrieval",
+                    name: "Information Retrieval",
+                    credits: 3,
+                    category: "Analytical/Data",
+                    color: "orange",
+                    description: "Search algorithms, indexing, ranking, query optimization, relevance evaluation, text mining, semantic search. Vector Space Model (VSM), TF-IDF, LSA, Graph-Based Ranking.",
+                    prerequisites: ["math-info-sci"],
+                    leadsTo: ["nlp", "big-data", "ontologies"]
+                },
+                {
+                    id: "info-policy",
+                    name: "Information Policy and Governance",
+                    credits: 3,
+                    category: "Policy/Ethical",
+                    color: "red",
+                    description: "Privacy, intellectual property, and data governance.",
+                    prerequisites: ["data-society"],
+                    leadsTo: ["ethics-digital", "cyber-law", "strategic-mgmt"]
+                },
+                {
+                    id: "programming-data-sci",
+                    name: "Programming for Data Science",
+                    credits: 3,
+                    category: "Technological",
+                    color: "green",
+                    description: "Python or R programming for data manipulation and analysis.",
+                    prerequisites: ["foundations-cs", "math-info-sci"],
+                    leadsTo: ["big-data", "ml", "nlp", "predictive-analytics", "ai-advances"]
+                },
+                {
+                    id: "project-mgmt",
+                    name: "Project Management in Information Systems",
+                    credits: 3,
+                    category: "Integration/Practical",
+                    color: "yellow",
+                    description: "Agile methodologies and tools for project coordination.",
+                    prerequisites: ["digital-literacy", "no-code"],
+                    leadsTo: ["applied-project", "capstone", "internship"]
+                },
+                {
+                    id: "network-fund",
+                    name: "Network Fundamentals",
+                    credits: 3,
+                    category: "Analytical",
+                    color: "orange",
+                    description: "Networks, communities, nodes, and edges. Mathematics of networks. Network dynamics and real-world modeling to Networks.",
+                    prerequisites: ["math-info-sci"],
+                    leadsTo: ["big-data", "architecture-is"]
+                },
+                {
+                    id: "cybersecurity",
+                    name: "Cybersecurity",
+                    credits: 3,
+                    category: "Technological",
+                    color: "green",
+                    description: "Protecting IT, recognition of digital threats, implementing basic safeguards, risk management, securing data, effectively responding to incidents—no coding required.",
+                    prerequisites: [],
+                    leadsTo: ["architecture-is", "ethics-digital"]
+                },
+                {
+                    id: "cultural-informatics",
+                    name: "Cultural and Social Informatics",
+                    credits: 3,
+                    category: "Policy/Social",
+                    color: "red",
+                    description: "Impact of information systems on culture and society.",
+                    prerequisites: ["intro-comm", "data-society"],
+                    leadsTo: ["ethics-digital", "e-governance"]
+                },
+                {
+                    id: "design-thinking",
+                    name: "Design Thinking for Problem Solving",
+                    credits: 3,
+                    category: "Creative/Interactive",
+                    color: "purple",
+                    description: "Frameworks for innovative solutions: Design Thinking (DT) human-centered processes, Systematic Inventive Thinking (SIT), and TRIZ patterns of engineering.",
+                    prerequisites: ["hci-intro", "no-code"],
+                    leadsTo: ["advanced-hci", "applied-project", "prompt-engineering"]
+                },
+                {
+                    id: "media-literacy",
+                    name: "Media and Information Literacy",
+                    credits: 3,
+                    category: "Policy/Social",
+                    color: "red",
+                    description: "Critical evaluation of media and digital content.",
+                    prerequisites: ["intro-comm"],
+                    leadsTo: ["ethics-digital"]
+                },
+                {
+                    id: "architecture-is",
+                    name: "Architecture of Information Systems",
+                    credits: 3,
+                    category: "Technological",
+                    color: "green",
+                    description: "Data flow and integration, how data moves between components, databases, and external systems. Interfaces, APIs, and Scraping. Scalable systems design. Cloud and distributed architectures.",
+                    prerequisites: ["database", "programming-data-sci", "foundations-cs"],
+                    leadsTo: ["big-data", "ai-advances"]
+                },
+                {
+                    id: "prompt-engineering",
+                    name: "Prompt Engineering",
+                    credits: 3,
+                    category: "Creative/AI",
+                    color: "purple",
+                    description: "Language model foundations, prompt design strategies, context optimization, bias recognition and mitigation, building personalized evaluation metrics, and ethical considerations in generative AI interaction.",
+                    prerequisites: ["design-thinking"],
+                    leadsTo: ["ai-advances", "nlp", "applied-project"]
+                },
+                {
+                    id: "data-governance",
+                    name: "Data Management and Governance",
+                    credits: 3,
+                    category: "Analytical/Data",
+                    color: "orange",
+                    description: "Versioning, lineage, GitHub integration, collaborative workflows, metadata documentation, quality assurance, access control, and compliance.",
+                    prerequisites: ["database"],
+                    leadsTo: ["big-data", "knowledge-mgmt"]
+                },
+                {
+                    id: "ontologies",
+                    name: "Ontologies, Knowledge Graphs, and Data Catalogs",
+                    credits: 3,
+                    category: "Analytical/Data",
+                    color: "orange",
+                    description: "Semantic modeling, controlled vocabularies, metadata standards, ontology, dictionaries, taxonomies, and catalogs.",
+                    prerequisites: ["info-retrieval"],
+                    leadsTo: ["ai-advances", "knowledge-mgmt"]
+                },
+                {
+                    id: "vibecoding",
+                    name: "Vibe Coding",
+                    credits: 3,
+                    category: "Creative/Interactive",
+                    color: "purple",
+                    description: "Digital art, media design, interactive storytelling, game design, and experiential installations.",
+                    prerequisites: ["no-code"],
+                    leadsTo: ["game-design", "applied-project"]
+                }
+            ],
+            year2Electives: [
+                { 
+                    id: "data-viz",
+                    name: "Visual Analytics", 
+                    credits: 3, 
+                    category: "Analytical", 
+                    color: "orange",
+                    description: "Interactive visualization techniques, visual data exploration, and analytical dashboards.",
+                    prerequisites: ["digital-literacy"],
+                    leadsTo: ["advanced-data-viz", "big-data"]
+                },
+                { 
+                    id: "emerging-tech",
+                    name: "Emerging Technologies (Quantum, Digital Twins, Blockchain, XR)", 
+                    credits: 3, 
+                    category: "Emerging Tech", 
+                    color: "brown",
+                    description: "Quantum computing, digital twins, blockchain technology, and extended reality (AR/VR/MR) applications.",
+                    prerequisites: [],
+                    leadsTo: []
+                },
+                { 
+                    id: "digital-marketing",
+                    name: "Introduction to Digital Marketing", 
+                    credits: 3, 
+                    category: "Emerging Tech", 
+                    color: "brown",
+                    description: "SEO, SEM, social media marketing, content marketing, and digital campaign analytics.",
+                    prerequisites: [],
+                    leadsTo: []
+                },
+                { 
+                    id: "game-design",
+                    name: "Game Design and Development", 
+                    credits: 3, 
+                    category: "Creative", 
+                    color: "purple",
+                    description: "Game mechanics, level design, storytelling in games, and game development with visual tools.",
+                    prerequisites: ["vibecoding"],
+                    leadsTo: []
+                }
+            ],
+            year3Core: [
+                {
+                    id: "ai-advances",
+                    name: "AI Advances: Multi-Agents, Environment",
+                    credits: 3,
+                    category: "Technological/Analytical",
+                    color: "green",
+                    description: "Multi-agent systems, AI environments, advanced AI architectures, and collaborative AI agents.",
+                    prerequisites: ["programming-data-sci", "math-info-sci", "architecture-is"],
+                    leadsTo: ["capstone", "applied-project"]
+                },
+                {
+                    id: "big-data",
+                    name: "Big Data Analytics",
+                    credits: 3,
+                    category: "Analytical/Data",
+                    color: "orange",
+                    description: "Techniques for analyzing large datasets. Big data processing frameworks, distributed computing, and scalable analytics.",
+                    prerequisites: ["database", "programming-data-sci", "math-info-sci"],
+                    leadsTo: ["capstone", "applied-project"]
+                },
+                {
+                    id: "advanced-hci",
+                    name: "Advanced Topics in Human-Computer Interaction",
+                    credits: 3,
+                    category: "Creative/Interactive",
+                    color: "purple",
+                    description: "Advanced UX methodologies and interface evaluation. Dashboard design and advanced usability testing.",
+                    prerequisites: ["hci-intro", "design-thinking"],
+                    leadsTo: ["capstone", "applied-project"]
+                },
+                {
+                    id: "ethics-digital",
+                    name: "Ethics in the Digital Age",
+                    credits: 3,
+                    category: "Policy/Ethical",
+                    color: "red",
+                    description: "Frameworks for ethical decision-making in technology use. Digital ethics, AI ethics, and responsible innovation.",
+                    prerequisites: ["data-society", "info-policy"],
+                    leadsTo: ["capstone"]
+                },
+                {
+                    id: "applied-project",
+                    name: "Applied Information Science Project",
+                    credits: 6,
+                    category: "Integration/Practical",
+                    color: "yellow",
+                    description: "Group-based project addressing real-world modeling and challenges with the full pipeline of data (CRISP-DM methodology).",
+                    prerequisites: ["project-mgmt", "research-methods", "programming-data-sci"],
+                    leadsTo: ["capstone"]
+                },
+                {
+                    id: "capstone",
+                    name: "Capstone Seminar",
+                    credits: 3,
+                    category: "Integration/Practical",
+                    color: "yellow",
+                    description: "Integration of academic and professional experiences. Final comprehensive project synthesizing all program learning.",
+                    prerequisites: ["applied-project"],
+                    leadsTo: []
+                },
+                {
+                    id: "internship",
+                    name: "Internship in Information Science",
+                    credits: 3,
+                    category: "Integration/Practical",
+                    color: "yellow",
+                    description: "Practical industry experience. Real-world application of information science skills in professional settings.",
+                    prerequisites: ["project-mgmt"],
+                    leadsTo: ["capstone"]
+                },
+                {
+                    id: "advanced-sql",
+                    name: "Advanced SQL and NoSQL",
+                    credits: 3,
+                    category: "Technological",
+                    color: "green",
+                    description: "Advanced database querying, optimization, and NoSQL databases. Complex queries, indexing strategies, and database performance tuning.",
+                    prerequisites: ["database"],
+                    leadsTo: ["big-data", "applied-project"]
+                }
+            ],
+            year3Specialization: [
+                {
+                    id: "ml",
+                    name: "Machine Learning",
+                    credits: 3,
+                    category: "Analytical - DS Track",
+                    color: "orange",
+                    description: "Supervised and unsupervised learning algorithms, model training, evaluation, and deployment. Deep learning fundamentals.",
+                    prerequisites: ["programming-data-sci", "math-info-sci"],
+                    leadsTo: []
+                },
+                {
+                    id: "advanced-data-viz",
+                    name: "Advanced Data Visualization",
+                    credits: 3,
+                    category: "Analytical - DS Track",
+                    color: "orange",
+                    description: "Advanced techniques for visual data analysis, interactive dashboards, storytelling with data, and visualization best practices.",
+                    prerequisites: ["data-viz", "programming-data-sci"],
+                    leadsTo: []
+                },
+                {
+                    id: "predictive-analytics",
+                    name: "Predictive Analytics",
+                    credits: 3,
+                    category: "Analytical - DS Track",
+                    color: "orange",
+                    description: "Statistical modeling for prediction, forecasting techniques, time series analysis, and predictive model evaluation.",
+                    prerequisites: ["programming-data-sci", "math-info-sci"],
+                    leadsTo: []
+                },
+                {
+                    id: "nlp",
+                    name: "Natural Language Processing",
+                    credits: 3,
+                    category: "Analytical - DS Track",
+                    color: "orange",
+                    description: "Text processing, sentiment analysis, language models, text classification, and advanced NLP techniques with transformers.",
+                    prerequisites: ["programming-data-sci", "info-retrieval"],
+                    leadsTo: []
+                },
+                {
+                    id: "ux-research",
+                    name: "UX Research Methods",
+                    credits: 3,
+                    category: "Creative - UX Track",
+                    color: "purple",
+                    description: "User research methodologies, usability testing, personas, user journey mapping, and qualitative/quantitative UX research.",
+                    prerequisites: ["hci-intro"],
+                    leadsTo: []
+                },
+                {
+                    id: "accessibility-design",
+                    name: "Accessibility Design",
+                    credits: 3,
+                    category: "Creative - UX Track",
+                    color: "purple",
+                    description: "Designing for all users, WCAG guidelines, assistive technologies, inclusive design principles, and accessibility testing.",
+                    prerequisites: ["hci-intro"],
+                    leadsTo: []
+                },
+                {
+                    id: "prototyping-tools",
+                    name: "Prototyping Tools",
+                    credits: 3,
+                    category: "Creative - UX Track",
+                    color: "purple",
+                    description: "Rapid prototyping techniques, wireframing, interactive mockups using industry-standard tools like Figma, Sketch, and Adobe XD.",
+                    prerequisites: ["hci-intro", "design-thinking"],
+                    leadsTo: []
+                },
+                {
+                    id: "interaction-design",
+                    name: "Interaction Design",
+                    credits: 3,
+                    category: "Creative - UX Track",
+                    color: "purple",
+                    description: "Design patterns, micro-interactions, animation principles, gesture-based interfaces, and creating intuitive user interactions.",
+                    prerequisites: ["hci-intro"],
+                    leadsTo: []
+                },
+                {
+                    id: "strategic-mgmt",
+                    name: "Strategic Management of Information Systems",
+                    credits: 3,
+                    category: "Policy - Policy Track",
+                    color: "red",
+                    description: "IT strategy alignment, digital transformation, competitive advantage through IS, and strategic IT decision-making.",
+                    prerequisites: ["info-policy", "project-mgmt"],
+                    leadsTo: []
+                },
+                {
+                    id: "e-governance",
+                    name: "E-Governance",
+                    credits: 3,
+                    category: "Policy - Policy Track",
+                    color: "red",
+                    description: "Digital government services, citizen engagement platforms, transparency initiatives, and public sector digital transformation.",
+                    prerequisites: ["info-policy"],
+                    leadsTo: []
+                },
+                {
+                    id: "cyber-law",
+                    name: "Cyber Law",
+                    credits: 3,
+                    category: "Policy - Policy Track",
+                    color: "red",
+                    description: "Legal frameworks for digital technologies, data protection laws, cybercrime legislation, and intellectual property in digital contexts.",
+                    prerequisites: ["info-policy", "cybersecurity"],
+                    leadsTo: []
+                },
+                {
+                    id: "knowledge-mgmt",
+                    name: "Knowledge Management",
+                    credits: 3,
+                    category: "Policy - Policy Track",
+                    color: "red",
+                    description: "Organizational knowledge systems, knowledge capture and sharing, collaboration platforms, and knowledge-based decision making.",
+                    prerequisites: ["ontologies", "data-governance"],
+                    leadsTo: []
+                }
+            ]
+        };
+        
+        // Initialize course state
+        function initializeCourseState() {
+            const allCourses = [
+                ...courses.year1Core,
+                ...courses.year1Electives,
+                ...courses.year2Core,
+                ...courses.year2Electives,
+                ...courses.year3Core,
+                ...courses.year3Specialization
+            ];
+            
+            // Try to load from localStorage
+            const savedState = localStorage.getItem('curriculumState');
+            if (savedState) {
+                Object.assign(courseState, JSON.parse(savedState));
+            } else {
+                // Initialize with smart defaults
+                // All core courses are active
+                [...courses.year1Core, ...courses.year2Core, ...courses.year3Core].forEach(course => {
+                    if (course.id) {
+                        courseState[course.id] = true;
+                    }
+                });
+                
+                // Year 1 Electives: Only first 1 selected (3 credits, not 6)
+                // This keeps Year 1 at 30 total (27 core + 3 elective)
+                courses.year1Electives.forEach((course, index) => {
+                    if (course.id) {
+                        courseState[course.id] = index < 1; // Only first 1
+                    }
+                });
+                
+                // Year 2 Electives: NONE selected initially (to reach 120 total)
+                // Students can add these if they want, but they're optional
+                courses.year2Electives.forEach(course => {
+                    if (course.id) {
+                        courseState[course.id] = false; // Start unselected
+                    }
+                });
+                
+                // Year 3 Specialization: Only first 2 selected (6 credits, not 12)
+                // This keeps Year 3 at 45 total (12 open + 27 core + 6 spec)
+                courses.year3Specialization.forEach((course, index) => {
+                    if (course.id) {
+                        courseState[course.id] = index < 2; // Only first 2
+                    }
+                });
+            }
+        }
+        
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('curriculumState', JSON.stringify(courseState));
+        }
+        
+        // Toggle course active/inactive
+        function toggleCourse(courseId) {
+            courseState[courseId] = !courseState[courseId];
+            saveState();
+            updateUI();
+        }
+        
+        // Reset all courses to active
+        function resetAllCourses() {
+            // All core courses active
+            [...courses.year1Core, ...courses.year2Core, ...courses.year3Core].forEach(course => {
+                if (course.id) {
+                    courseState[course.id] = true;
+                }
+            });
+            
+            // Year 1 Electives: Only first 1 selected
+            courses.year1Electives.forEach((course, index) => {
+                if (course.id) {
+                    courseState[course.id] = index < 1;
+                }
+            });
+            
+            // Year 2 Electives: NONE selected (optional courses)
+            courses.year2Electives.forEach(course => {
+                if (course.id) {
+                    courseState[course.id] = false;
+                }
+            });
+            
+            // Year 3 Specialization: Only first 2 selected (6 credits)
+            courses.year3Specialization.forEach((course, index) => {
+                if (course.id) {
+                    courseState[course.id] = index < 2;
+                }
+            });
+            
+            saveState();
+            updateUI();
+        }
+        
+        // Select all courses
+        function selectAllCourses() {
+            resetAllCourses();
+        }
+        
+        // Deselect all courses
+        function deselectAllCourses() {
+            Object.keys(courseState).forEach(key => {
+                courseState[key] = false;
+            });
+            saveState();
+            updateUI();
+        }
+        
+        // Calculate total credits
+        function calculateCredits() {
+            const allCourses = [
+                ...courses.year1Core,
+                ...courses.year1Electives,
+                ...courses.year2Core,
+                ...courses.year2Electives,
+                ...courses.year3Core,
+                ...courses.year3Specialization
+            ];
+            
+            let total = 0;
+            let year1 = 0;
+            let year2 = 0;
+            let year3 = 0;
+            
+            allCourses.forEach(course => {
+                if (course.id && courseState[course.id]) {
+                    total += course.credits;
+                    
+                    if (courses.year1Core.includes(course) || courses.year1Electives.includes(course)) {
+                        year1 += course.credits;
+                    } else if (courses.year2Core.includes(course) || courses.year2Electives.includes(course)) {
+                        year2 += course.credits;
+                    } else {
+                        year3 += course.credits;
+                    }
+                }
+            });
+            
+            // Add constant 12 credits for Year 3 Open Electives (from other departments)
+            const OPEN_ELECTIVES_CREDITS = 12;
+            year3 += OPEN_ELECTIVES_CREDITS;
+            total += OPEN_ELECTIVES_CREDITS;
+            
+            return { total, year1, year2, year3 };
+        }
+        
+        // Check for warning prerequisites
+        function checkWarningPrerequisites() {
+            const warnings = new Set();
+            const allCourses = [
+                ...courses.year1Core,
+                ...courses.year1Electives,
+                ...courses.year2Core,
+                ...courses.year2Electives,
+                ...courses.year3Core,
+                ...courses.year3Specialization
+            ];
+            
+            allCourses.forEach(course => {
+                if (course.id && courseState[course.id] && course.prerequisites) {
+                    course.prerequisites.forEach(prereqId => {
+                        if (!courseState[prereqId]) {
+                            warnings.add(course.id);
+                        }
+                    });
+                }
+            });
+            
+            return warnings;
+        }
+        
+        // Update UI
+        function updateUI() {
+            // Update credit counter
+            const credits = calculateCredits();
+            const diff = credits.total - 120;
+            
+            document.getElementById('selectedCredits').textContent = credits.total;
+            document.getElementById('diffCredits').textContent = diff > 0 ? `+${diff}` : diff;
+            
+            const counterElement = document.getElementById('creditCounter');
+            const statusElement = document.getElementById('creditStatus');
+            
+            if (credits.total === 120) {
+                counterElement.className = 'credit-counter success';
+                statusElement.textContent = '✅ Perfect! Exactly 120 credits selected';
+            } else if (credits.total < 120) {
+                counterElement.className = 'credit-counter warning';
+                statusElement.textContent = `⚠️ ${120 - credits.total} more credits needed`;
+            } else {
+                counterElement.className = 'credit-counter warning';
+                statusElement.textContent = `⚠️ Reduce by ${diff} credits to reach target`;
+            }
+            
+            // Update year credits in headers
+            document.getElementById('year1Credits').textContent = credits.year1;
+            document.getElementById('year2Credits').textContent = credits.year2;
+            document.getElementById('year3Credits').textContent = credits.year3;
+            
+            // Update footer year credits and status
+            document.getElementById('footerYear1').textContent = credits.year1;
+            document.getElementById('footerYear2').textContent = credits.year2;
+            document.getElementById('footerYear3').textContent = credits.year3;
+            
+            // Update year status in footer
+            const year1Diff = credits.year1 - 30;
+            const year2Diff = credits.year2 - 45;
+            const year3Diff = credits.year3 - 45;
+            
+            const footerYear1Status = document.getElementById('footerYear1Status');
+            if (year1Diff === 0) {
+                footerYear1Status.innerHTML = '<span style="color: #27ae60;">✓ Perfect!</span>';
+            } else if (year1Diff > 0) {
+                footerYear1Status.innerHTML = `<span style="color: #e67e22;">Over by: ${year1Diff} credits</span>`;
+            } else {
+                footerYear1Status.innerHTML = `<span style="color: #3498db;">Under by: ${Math.abs(year1Diff)} credits</span>`;
+            }
+            
+            const footerYear2Status = document.getElementById('footerYear2Status');
+            if (year2Diff === 0) {
+                footerYear2Status.innerHTML = '<span style="color: #27ae60;">✓ Perfect!</span>';
+            } else if (year2Diff > 0) {
+                footerYear2Status.innerHTML = `<span style="color: #e67e22;">Over by: ${year2Diff} credits</span>`;
+            } else {
+                footerYear2Status.innerHTML = `<span style="color: #3498db;">Under by: ${Math.abs(year2Diff)} credits</span>`;
+            }
+            
+            const footerYear3Status = document.getElementById('footerYear3Status');
+            if (year3Diff === 0) {
+                footerYear3Status.innerHTML = '<span style="color: #27ae60;">✓ Perfect!</span>';
+            } else if (year3Diff > 0) {
+                footerYear3Status.innerHTML = `<span style="color: #e67e22;">Over by: ${year3Diff} credits</span>`;
+            } else {
+                footerYear3Status.innerHTML = `<span style="color: #3498db;">Under by: ${Math.abs(year3Diff)} credits</span>`;
+            }
+            
+            // Update course cards
+            const warnings = checkWarningPrerequisites();
+            document.querySelectorAll('.course-card').forEach(card => {
+                const courseId = card.dataset.courseId;
+                if (courseId) {
+                    const isActive = courseState[courseId];
+                    const hasWarning = warnings.has(courseId);
+                    
+                    if (isActive) {
+                        card.classList.remove('inactive');
+                    } else {
+                        card.classList.add('inactive');
+                    }
+                    
+                    if (hasWarning && isActive) {
+                        card.classList.add('warning-prerequisite');
+                        if (!card.querySelector('.warning-badge')) {
+                            const badge = document.createElement('div');
+                            badge.className = 'warning-badge';
+                            badge.textContent = '⚠️ Missing Prerequisites';
+                            card.appendChild(badge);
+                        }
+                    } else {
+                        card.classList.remove('warning-prerequisite');
+                        const badge = card.querySelector('.warning-badge');
+                        if (badge) badge.remove();
+                    }
+                    
+                    // Update toggle button
+                    const toggleBtn = card.querySelector('.course-toggle');
+                    if (toggleBtn) {
+                        if (isActive) {
+                            toggleBtn.className = 'course-toggle active';
+                            toggleBtn.textContent = '✓';
+                        } else {
+                            toggleBtn.className = 'course-toggle inactive';
+                            toggleBtn.textContent = '✗';
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Create course card
+        function createCourseCard(course) {
+            const card = document.createElement('div');
+            card.className = `course-card ${course.color}`;
+            if (course.id) {
+                card.dataset.courseId = course.id;
+            }
+            
+            // Create tooltip if description exists
+            let tooltipHTML = '';
+            if (course.description) {
+                tooltipHTML = `
+                    <div class="course-tooltip">
+                        <div class="tooltip-title">${course.name}</div>
+                        <div class="tooltip-description">${course.description}</div>
+                    </div>
+                `;
+            }
+            
+            // Create toggle button
+            let toggleHTML = '';
+            if (course.id) {
+                const isActive = courseState[course.id];
+                toggleHTML = `
+                    <button class="course-toggle ${isActive ? 'active' : 'inactive'}" 
+                            onclick="event.stopPropagation(); toggleCourse('${course.id}')">
+                        ${isActive ? '✓' : '✗'}
+                    </button>
+                `;
+            }
+            
+            let prereqText = '';
+            if (course.prerequisites && course.prerequisites.length > 0) {
+                const prereqNames = course.prerequisites.map(id => {
+                    const allCourses = [...courses.year1Core, ...courses.year2Core, ...courses.year3Core, ...courses.year2Electives, ...courses.year1Electives];
+                    const prereqCourse = allCourses.find(c => c.id === id);
+                    return prereqCourse ? prereqCourse.name : id;
+                });
+                prereqText = `<div class="prerequisites"><span class="prerequisites-label">⚠️ Prerequisites:</span> ${prereqNames.join(', ')}</div>`;
+            }
+            
+            let leadsToText = '';
+            if (course.leadsTo && course.leadsTo.length > 0) {
+                const leadsToNames = course.leadsTo.map(id => {
+                    const allCourses = [...courses.year1Core, ...courses.year2Core, ...courses.year3Core, ...courses.year3Specialization];
+                    const nextCourse = allCourses.find(c => c.id === id);
+                    return nextCourse ? nextCourse.name : id;
+                });
+                leadsToText = `<div class="leads-to"><span class="leads-to-label">➡️ Leads to:</span> ${leadsToNames.join(', ')}</div>`;
+            }
+            
+            card.innerHTML = `
+                ${tooltipHTML}
+                ${toggleHTML}
+                <div class="course-name">${course.name}</div>
+                <div class="course-credits">${course.credits} credits</div>
+                <span class="course-category cat-${course.color}">${course.category}</span>
+                ${prereqText}
+                ${leadsToText}
+            `;
+            
+            return card;
+        }
+        
+        // Initialize the app
+        function init() {
+            initializeCourseState();
+            
+            // Populate Year 1
+            const year1CoreGrid = document.getElementById('year1-core');
+            courses.year1Core.forEach(course => {
+                year1CoreGrid.appendChild(createCourseCard(course));
+            });
+            
+            const year1ElectivesGrid = document.getElementById('year1-electives');
+            courses.year1Electives.forEach(course => {
+                year1ElectivesGrid.appendChild(createCourseCard(course));
+            });
+            
+            // Populate Year 2
+            const year2CoreGrid = document.getElementById('year2-core');
+            courses.year2Core.forEach(course => {
+                year2CoreGrid.appendChild(createCourseCard(course));
+            });
+            
+            const year2ElectivesGrid = document.getElementById('year2-electives');
+            courses.year2Electives.forEach(course => {
+                year2ElectivesGrid.appendChild(createCourseCard(course));
+            });
+            
+            // Populate Year 3
+            const year3CoreGrid = document.getElementById('year3-core');
+            courses.year3Core.forEach(course => {
+                year3CoreGrid.appendChild(createCourseCard(course));
+            });
+            
+            const year3SpecializationGrid = document.getElementById('year3-specialization');
+            courses.year3Specialization.forEach(course => {
+                year3SpecializationGrid.appendChild(createCourseCard(course));
+            });
+            
+            // Initial UI update
+            updateUI();
+        }
+        
+        // Start the app
+        init();
+    </script>
+</body>
+</html>
